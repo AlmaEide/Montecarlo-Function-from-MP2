@@ -26,21 +26,4 @@ class Model(RandomInput): # By putting `RandomInput` in () we indicate to python
         return self.model(rng, size=n_samples) # when asking for a random number, return call the provided model function
 
     
-class Constant:
-    def __init__(self:Self, constant: float) -> None:
-        # store constant attribute
-        self.constant = constant
-
-    def sample(self, rng: np.random.Generator, n_samples:int) -> float:
-        # draw random numbers using the provided constant value by calling the `sample` method
-        return np.ones(n_samples)*self.constant
-
-
-class Empirical:
-    def __init__(self:Self, data: Any ) -> None:
-        # store data as attributes
-        self.data = data
-
-    def sample(self, rng: np.random.Generator, n_samples:int) -> float:
-        # draw random numbers using the provided data by calling the `sample` method
-        return rng.choice(self.data, size=n_samples, replace=True)
+c
