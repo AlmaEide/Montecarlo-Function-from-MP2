@@ -8,9 +8,9 @@ class Normal:
         self.mean = mean 
         self.std = std
 
-    def sample(self, rng: np.random.Generator) -> float:
+    def sample(self, rng: np.random.Generator, n_samples:int) -> float:
         # draw random numbers using the provided mean and std by calling the `sample` method
-        return rng.normal(self.mean, self.std)
+        return rng.normal(self.mean, self.std, size=n_samples)
 
 class Uniform:
     def __init__(self:Self, low: float, high: float) -> None:
@@ -18,16 +18,5 @@ class Uniform:
         self.low = low 
         self.high = high
 
-    def sample(self, rng: np.random.Generator) -> float:
-        # draw random numbers using the provided low and high by calling the `sample` method
-        return rng.uniform(self.low, self.high)
-
-class Poisson:
-    def __init__(self:Self, lam:float) -> None:
-        # store lambda attributes
-        self.lam = lam
-
-    def sample(self, rng: np.random.Generator) -> float:
-        # draw random numbers using the provided lambda by calling the `sample` method
-        return rng.poisson(self.lam)
-
+    def sample(self, rng: np.random.Generator, n_samples:int) -> float:
+        
