@@ -17,19 +17,29 @@ I provide the following types of input distributions:
 - Empirical (creates an input distribution consisting of randomnly chosen values from a given datalist)
 - Model (creates an input distribution in a way that you want following the RandomInput template)
 
-
-
-
-write a little overview of the main things the user would interact with from your package:
-- what is your equivalent of the `RandomInput` blueprint?
-- what kinds of inputs do you provide and what do they do?
-- what is your propagation function and how does it work?
+My propagation function is a Monte Carlo simulation.
+It samples input distributions, uses some given function on the input distributions and returns the resultning output distribution.
 
 ## Minimal Example
-construct a little coding example that shows your user how to quickly get started in practice.
-Put it in a code-block to render nicely such as:
+You can quickly get started by using the setup of this example with a pendulum:
 "```python
-from yourpackage import ...
+from MP2functions.propagation import montecarlo
+import numpy as np
 
-# your example ...
+#Define your function:
+def g_func(L, T):
+    g=4 * np.pi**2 * L / T**2
+    return g
+
+#Measurements: L = 1.00 ± 0.01 m, T = 2.01 ± 0.02 s
+g_samples = montecarlo(
+    inputs=[("normal", 1.00, 0.01),    # L
+            ("normal", 2.01, 0.02)],   # T
+    f=g_func,
+    n_samples=100000,
+)
+
+print(f"g = {np.mean(g_samples):.3f} ± {np.std(g_samples):.3f} m/s^2")
+
+
 ```"
