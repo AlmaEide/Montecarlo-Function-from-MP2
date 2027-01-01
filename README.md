@@ -24,6 +24,7 @@ It samples input distributions, uses some given function on the input distributi
 You can quickly get started by using the setup of this example with a pendulum:
 ```python
 from MP2functions.propagation import montecarlo
+from MP2functions.standards import Normal
 import numpy as np
 
 #Define your function:
