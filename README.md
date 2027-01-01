@@ -22,7 +22,7 @@ It samples input distributions, uses some given function on the input distributi
 
 ## Minimal Example
 You can quickly get started by using the setup of this example with a pendulum:
-"```python
+```python
 from MP2functions.propagation import montecarlo
 import numpy as np
 
@@ -39,7 +39,4 @@ g_samples = montecarlo(
     n_samples=100000,
 )
 
-print(f"g = {np.mean(g_samples):.3f} ± {np.std(g_samples):.3f} m/s^2")
-
-
-```"
+print(f"g = {np.mean(g_samples):.3f} ± {np.std(g_samples):.3f} m/s^2")```
