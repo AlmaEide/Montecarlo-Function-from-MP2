@@ -5,7 +5,7 @@ from collections.abc import Callable
 
 class RandomInput:
     """Basic class for representing random variables""" 
-    def sample(self, rng: np.random.Generator, n_samples:int) -> Any:
+    def sample(self:Self, rng: np.random.Generator, n_samples:int) -> Any:
         ... # leave unspecified - this is going to be different across different kinds of inputs
 
 #This is in order to be able to define any function like for example exponential:
@@ -19,7 +19,7 @@ class RandomInput:
 class Model(RandomInput): # By putting `RandomInput` in () we indicate to python that `Model` must follow its blueprint
                           # This is called "inheritance"; `Model` is now a daugther class of `RandomInput`
                           #   and we can use `RandomInput` when we type hint it. 
-    def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
+    def __init__(self:Self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model # store the function as an attribute
 
     def sample(self:Self, rng: np.random.Generator, n_samples:int) -> Any:
@@ -31,7 +31,7 @@ class Constant:
         # store constant attribute
         self.constant = constant
 
-    def sample(self, rng: np.random.Generator, n_samples:int) -> float:
+    def sample(self:Self, rng: np.random.Generator, n_samples:int) -> float:
         # draw random numbers using the provided constant value by calling the `sample` method
         return np.ones(n_samples)*self.constant
 
@@ -41,6 +41,6 @@ class Empirical:
         # store data as attributes
         self.data = data
 
-    def sample(self, rng: np.random.Generator, n_samples:int) -> float:
+    def sample(self:Self, rng: np.random.Generator, n_samples:int) -> float:
         # draw random numbers using the provided data by calling the `sample` method
         return rng.choice(self.data, size=n_samples, replace=True)
