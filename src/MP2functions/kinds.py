@@ -22,7 +22,7 @@ class Model(RandomInput): # By putting `RandomInput` in () we indicate to python
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model # store the function as an attribute
 
-    def sample(self, rng: np.random.Generator, n_samples:int) -> Any:
+    def sample(self:Self, rng: np.random.Generator, n_samples:int) -> Any:
         return self.model(rng, size=n_samples) # when asking for a random number, return call the provided model function
 
     
