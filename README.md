@@ -31,12 +31,16 @@ def g_func(L, T):
     g=4 * np.pi**2 * L / T**2
     return g
 
+#Random number generator
+rng = np.random.default_rng(42)
+
 #Measurements: L = 1.00 ± 0.01 m, T = 2.01 ± 0.02 s
 g_samples = montecarlo(
-    inputs=[("normal", 1.00, 0.01),    # L
-            ("normal", 2.01, 0.02)],   # T
+    inputs=[Normal(1.00, 0.01),    # L
+            Normal(2.01, 0.02)],   # T
     f=g_func,
-    n_samples=100000,
+    n_samples=10000,
+    rng=rng,
 )
 
 print(f"g = {np.mean(g_samples):.3f} ± {np.std(g_samples):.3f} m/s^2")```
